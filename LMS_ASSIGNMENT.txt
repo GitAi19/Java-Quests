@@ -1,0 +1,74 @@
+// Q.1. Bank question
+public class lms {
+    public static void main(String[] args) {
+        double amount = 10000;
+        Bank bank = new Bank(amount);
+        double withdrawAmount = 5000, depositAmount = 5000;
+
+        String message = (withdrawAmount>=0?((withdrawAmount<=amount)?"Withdrawal Successful":"Insufficient Balance"):"Incorrect Withdrawal Amount");
+        System.out.println(message);
+        amount = (withdrawAmount >= 0 && withdrawAmount <= amount)? bank.withdraw(withdrawAmount):amount;
+
+        message=(depositAmount >= 0 ? "After Deposit, " : "Incorrect Deposit Amount, ");
+        System.out.print(message);
+        amount=depositAmount >= 0?bank.deposit(depositAmount):amount;
+
+        System.out.println(" Available Balance: "+amount);
+
+    }
+}
+
+class Bank{
+    double amount;
+    Bank(double amount){
+        this.amount=amount;
+    }
+
+    double withdraw(double withdrawAmount){
+        this.amount = (withdrawAmount<=this.amount)?(this.amount-withdrawAmount):this.amount;
+        return this.amount;
+    }
+    double deposit(double depositAmount){
+        this.amount += depositAmount;
+        return this.amount;
+    }
+
+}
+
+
+//Q.3. Check whether the nth bit of the given number is set (1) or not (0)
+// import java.util.Scanner;
+
+// public class lms {
+    
+//         public static void main(String[] args) {
+//             Scanner sc = new Scanner(System.in);
+//             System.out.println("Enter a number: ");
+//             int num = sc.nextInt();
+
+//             System.out.println("Enter a bit position: ");
+//             int n = sc.nextInt();
+
+//             int bitStatus = (num >> n) & 1;
+//             System.out.println(n + " bit of " + num + " is " + "Set"+(bitStatus));
+//             sc.close();
+//         }
+//     }
+
+
+//Q.2. Write a program to input two numbers and find the maximum between two numbers
+// import java.util.Scanner;
+
+// public class lms{
+//     public static void main(String[] args) {
+//         Scanner sc = new Scanner(System.in);
+//         System.out.println("Enter your num1 ");
+//         int num1 = sc.nextInt();
+//         System.out.println("Enter your num2: ");
+//         int num2 = sc.nextInt();
+
+//         String temp = (num1 > num2) ? "num1 is maximun number" : "num2 is maximum number";
+//         System.out.println(temp);
+//         sc.close();
+//     }
+// }

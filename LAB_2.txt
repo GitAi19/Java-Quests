@@ -1,0 +1,780 @@
+//Q.25. Print following patterns
+// public class pro {
+//     public static void main(String[] args) {
+//         int n=5;
+//         for (int i = 1; i <= n; i++) {
+//             for (int j=1;j<=i;j++)
+//                 System.out.print(i);
+//             System.out.println();
+//         }
+
+//         for (int i = 1; i <= n; i++) {
+//             for (int j=1;j<=i;j++)
+//                 System.out.print(j);
+//             System.out.println();
+//         }
+
+//         for (int i = 1; i <= n; i++) {
+//             for (int j=i;j>0;j--)
+//                 System.out.print(j);
+//             System.out.println();
+//         }
+
+//         for (int i = 1; i <= n; i++) {
+//             for (int j=n-i;j>0;j--)
+//                 System.out.print(" ");
+//             for (int j=1;j<=i;j++)
+//                 System.out.print(j);
+//             System.out.println();
+//         }
+
+//         for (int i = n; i >0; i--) {
+//             for (int j=n-i;j>0;j--)
+//                 System.out.print(" ");
+//             for (int j=1;j<=i;j++)
+//                 System.out.print(j);
+//             System.out.println();
+//         }
+
+//         for (int i = 1; i <= n; i++) {
+//             for (int j=n-i;j>0;j--)
+//                 System.out.print(" ");
+//             for (int j=n;j>n-i;j--)
+//                 System.out.print(j);
+//             System.out.println();
+//         }
+
+//         for(int i=1; i<=n;i++){
+//             for (int j=n;j>=i;j--)
+//                 System.out.print(" ");
+//             for (int j=1;j<=i;j++)
+//                 System.out.print(j);
+//             for (int j=i-1;j>=1;j--)
+//                 System.out.print(j);
+//             System.out.println();
+//         }
+
+//         for(int i=n-1; i>0;i--){
+//             for (int j=n;j>=i;j--)
+//                 System.out.print(" ");
+//             for (int j=1;j<=i;j++)
+//                 System.out.print(j);
+//             for (int j=i-1;j>=1;j--)
+//                 System.out.print(j);
+//             System.out.println();
+//         }
+
+//         for(int i=1; i<=n;i++){
+//             for (int j=n;j>=i;j--)
+//                 System.out.print(" ");
+//             for (int j=n;j>n-i;j--)
+//                 System.out.print(j);
+//             for (int j=n-i+2;j<=n;j++)
+//                 System.out.print(j);
+//             System.out.println();
+//         }
+
+//         for(int i=n-1; i>0;i--){
+//             for (int j=n;j>=i;j--)
+//                 System.out.print(" ");
+//             for (int j=n;j>n-i;j--)
+//                 System.out.print(j);
+//             for (int j=n-i+2;j<=n;j++)
+//                 System.out.print(j);
+//             System.out.println();
+//         }
+//     }
+// }
+
+
+//Q.24. Write a program to input a month and year number and print all its days
+// import java.util.Scanner;
+
+// public class pro {
+//     public static void main(String[] args) {
+//         Scanner sc = new Scanner(System.in);
+
+//         System.out.print("Enter month (1-12): ");
+//         int month = sc.nextInt();
+
+//         System.out.print("Enter year: ");
+//         int year = sc.nextInt();
+
+//         String[] months = {
+//             "", "January", "February", "March", "April", "May", "June",
+//             "July", "August", "September", "October", "November", "December"
+//         };
+
+//         int[] days = {
+//             0, 31, 28, 31, 30, 31, 30,
+//             31, 31, 30, 31, 30, 31
+//         };
+
+//         if ((year % 4 == 0 && year % 100 != 0) || (year % 400 == 0)) {
+//             days[2] = 29; // February
+//         }
+
+//         int m = month, y = year;
+//         if (m < 3) {
+//             m += 12;
+//             y--;
+//         }
+
+//         int k = y % 100;
+//         int j = y / 100;
+
+//         int d = 1; // First day of month
+//         int dayOfWeek = (d + (13 * (m + 1)) / 5 + k + k / 4 + j / 4 + (5 * j)) % 7;
+
+//         int startDay = (dayOfWeek + 6) % 7;
+
+//         // Print header
+//         System.out.println("\n  " + months[month] + " " + year);
+//         System.out.println("Sun Mon Tue Wed Thu Fri Sat");
+
+//         for (int i = 0; i < startDay; i++) {
+//             System.out.print("    ");
+//         }
+
+//         for (int i = 1; i <= days[month]; i++) {
+//             System.out.printf("%3d ", i);
+
+//             if ((i + startDay) % 7 == 0) {
+//                 System.out.println();
+//             }
+//         }
+//         sc.close();
+//     }
+// }
+
+
+
+//Q.23. Write a program to create a mini bank system for single user.
+// import java.util.Scanner;
+
+// public class pro {
+//     public static void main(String[] args) {
+//         Scanner sc = new Scanner(System.in);
+//         int ans;
+//         double amount = 0;
+//         Bank bank = new Bank(amount);
+//         OUTER:
+//         while (true) {
+//             System.out.println("What do you want to do? (Enter Number)");
+//             System.out.println("1. Check Balance");
+//             System.out.println("2. Deposit");
+//             System.out.println("3. Withdraw");
+//             System.out.println("4. Exit");
+//             ans=sc.nextInt();
+//             switch (ans) {
+//                 case 1:
+//                     System.out.println("Enter amount to be deposited.");
+//                     double depositAmount=sc.nextDouble();
+//                     amount=bank.deposit(depositAmount);
+//                     break;
+//                 case 2:
+//                     System.out.println("Enter amount to be withdrawn");
+//                     double withdrawAmount=sc.nextDouble();
+//                     amount = bank.withdraw(withdrawAmount);
+//                     break;
+//                 case 3:
+//                     amount = bank.checkBalance();
+//                     System.out.println("Current Balance is "+amount);
+//                     break;
+//                 case 4:
+//                     break OUTER;
+//                 default:
+//                     System.out.println("Incorrect Input! Try Again.");
+//                     break;
+//                 }
+//             }
+//             sc.close();
+//     }
+// }
+// class Bank{
+//     double amount;
+//     Bank(double amount){
+//         this.amount=amount;
+//     }
+
+//     double withdraw(double withdrawAmount){
+//         System.out.println((withdrawAmount<=this.amount)?"Withdrawal Successful":"Withdrawal Failed");
+//         this.amount=(withdrawAmount<=this.amount)?(this.amount-withdrawAmount):this.amount;
+//         return this.amount;
+//     }
+//     double deposit(double depositAmount){
+//         System.out.println((depositAmount>0)?"Deposit Successful":"Deposit Failed");
+//         this.amount=(depositAmount>0)?this.amount+depositAmount:this.amount;
+//         return this.amount;
+//     }
+//     double checkBalance(){
+//         return this.amount;
+//     }
+   
+// }
+
+
+//Q.22. Write a program to find the duplicate digit in a number.
+//  public class pro {
+// public static void main(String[] args) {
+//     long number = 254782684;
+//     findDuplicates(number);
+// }
+
+// public static void findDuplicates(long number) {
+//     System.out.println("Duplicate digits in " + number + ":");
+//     boolean foundDuplicate = false;
+
+//     // Outer loop to pick a digit to check for duplicates
+//     long tempOuter = number;
+//     while (tempOuter > 0) {
+//         long currentDigit = tempOuter % 10;
+//         tempOuter /= 10;
+
+//         // Inner loop to check the current digit against remaining digits
+//         long tempInner = tempOuter;
+//         while (tempInner > 0) {
+//             if (currentDigit == (tempInner % 10)) {
+//                 System.out.println(currentDigit);
+//                 foundDuplicate = true;
+//                 // Optional: Break here if you only need to know IF a duplicate exists
+//             }
+//             tempInner /= 10;
+//         }
+//     }
+
+//     if (!foundDuplicate) {
+//         System.out.println("No duplicates found.");
+//     }
+// }
+// }
+
+
+// Q.21. Write a program to move all zeros to end
+// import java.util.Scanner;
+
+// public class pro {
+// public static void main(String[] args) {
+// Scanner sc = new Scanner(System.in);
+
+// System.out.print("Enter size of array: ");
+// int n = sc.nextInt();
+
+// int[] arr = new int[n];
+
+// System.out.println("Enter elements:");
+// for (int i = 0; i < n; i++) {
+// arr[i] = sc.nextInt();
+// }
+
+// int index = 0;
+
+// for (int i = 0; i < n; i++) {
+// if (arr[i] != 0) {
+// arr[index] = arr[i];
+// index++;
+// }
+// }
+
+// for (int i = index; i < n; i++) {
+// arr[i] = 0;
+// }
+
+// System.out.println("Array after moving zeros to end:");
+// for (int i = 0; i < n; i++) {
+// System.out.print(arr[i] + " ");
+// }
+// }
+// }
+
+// Q.20. Print following Pattern.
+// public class pro {
+// public static void main(String[] args) {
+
+// int[][] pattern = {
+// {1, 3, 5},
+// {2, 4, 6},
+// {7, 0, 9}
+// };
+
+// int[] spaces = {0, 2, 5};
+
+// for (int i = 0; i < pattern.length; i++) {
+
+// for (int s = 0; s < spaces[i]; s++) {
+// System.out.print(" ");
+// }
+
+// for (int j = 0; j < pattern[i].length; j++) {
+// if (pattern[i][j] != 0) {
+// System.out.print(pattern[i][j]);
+// if (j != pattern[i].length - 1) {
+// System.out.print(" ");
+// }
+// } else {
+// System.out.print(" ");
+// }
+// }
+
+// System.out.println();
+// }
+// }
+// }
+
+// Q19. Write a program to check whether a number is a circular prime or not.
+// import java.util.Scanner;
+
+// public class pro {
+// static void main(String[] args) {
+
+// Scanner sc = new Scanner(System.in);
+// System.out.print("Enter number: ");
+// int n = sc.nextInt();
+// int count = numberOfDigits(n);
+// int num=n;
+// boolean flag = false;
+// while(isPrime(num)) {
+// int rem=num%10;
+// int div=num/10;
+// num=(power(10,count-1) * rem) + div;
+// if (num==n){
+// flag=true;
+// break;
+// }
+// }
+// if (flag) {
+// System.out.println("Circular prime");
+// }
+// else {
+// System.out.println("Not circular prime");
+// }
+// }
+// static boolean isPrime(int n) {
+// if (n<=1)
+// return false;
+// if (n<=3)
+// return true;
+// if(n%2==0||n%3==0)
+// return false;
+// for(int i=5; i*i<=n;i=i+6)
+// if (n%i==0||n%(i+2)==0)
+// return false;
+// return true;
+// }
+// static int numberOfDigits(int n){
+// int count=0;
+// while (n>0){
+// n/=10;
+// count++;
+// }
+// return count;
+// }
+// static int power(int n, int exp){
+// int prod=1;
+// for (int i = 0; i < exp; i++) {
+// prod *= n;
+// }
+// return prod;
+// }
+// }
+
+// Q.18. Write a program to check whether a number is Disarium number or not.
+// import java.util.Scanner;
+
+// public class pro {
+// public static void main(String[] args) {
+// Scanner sc = new Scanner(System.in);
+// System.out.print("Enter a number: ");
+// int num = sc.nextInt();
+
+// if (isDisarium(num)) {
+// System.out.println(num + " is a Disarium Number.");
+// } else {
+// System.out.println(num + " is not a Disarium Number.");
+// }
+// sc.close();
+// }
+
+// public static boolean isDisarium(int n) {
+// int copy = n;
+// int sum = 0;
+
+// String s = Integer.toString(n);
+// int len = s.length();
+
+// while (copy > 0) {
+// int digit = copy % 10;
+
+// sum += (int) Math.pow(digit, len);
+// copy /= 10;
+// len--;
+// }
+// return sum == n;
+// }
+// }
+
+// Q17. Write a program to check whether a number contains duck zero or not.
+// Contains zero but not at the start
+// import java.util.Scanner;
+
+// public class pro {
+// public static void main(String[] args) {
+// Scanner sc =new Scanner(System.in);
+// System.out.print("Your number: ");
+// String num=sc.nextLine();
+// boolean flag=false;
+// for (int i = 1; i < num.length(); i++) {
+// if (num.charAt(i)=='0'){
+// flag=true;
+// }
+// }
+// if (num.charAt(0)=='0' || !flag){
+// System.out.println("It is not a duck number");
+// }
+// else
+// System.out.println("It is a duck number");
+// sc.close();
+// }
+// }
+
+// Q16. Write a program to check whether a number is a spy number of not.
+// import java.util.Scanner;
+
+// public class pro {
+// public static void main(String[] args) {
+// Scanner sc =new Scanner(System.in);
+// System.out.print("Enter your number: ");
+// int n=sc.nextInt();
+// int prod=1,sum=0,digit;
+// while(n>0){
+// digit=n%10;
+// prod*=digit;
+// sum+=digit;
+// n/=10;
+// }
+// if(prod==sum)
+// System.out.println("Spy number");
+// else
+// System.out.println("Not a spy number");
+// sc.close();
+// }
+// }
+
+// Q15. Print Floyd’s Triangle
+// import java.util.Scanner;
+
+// public class pro {
+// public static void main(String[] args) {
+// Scanner sc =new Scanner(System.in);
+// System.out.print("Enter number: ");
+// int n=sc.nextInt();
+// int val=1;
+// for (int i = 1; i <=n; i++) {
+
+// for (int j = 1; j <= i; j++) {
+// System.out.print((val++) +" ");
+// }
+// System.out.println();
+// sc.close();
+// }
+// }
+// }
+
+// Q14. Print Palindromic Pyramid
+// import java.util.Scanner;
+
+// public class pro {
+// public static void main(String[] args) {
+// Scanner sc =new Scanner(System.in);
+// System.out.print("Type a number: ");
+// int n=sc.nextInt();
+// for (int i = 1; i <= n; i++) {
+// for (int j = i; j <= n; j++) {
+// System.out.print(" ");
+// }
+// for (int j = 1; j <= i; j++) {
+// System.out.print(j);
+// }
+// for (int j = i-1; j > 0; j--) {
+// System.out.print(j);
+// }
+// System.out.println();
+// sc.close();
+// }
+// }
+// }
+
+// Q13. Write a program to print diamond pattern:-
+// import java.util.Scanner;
+
+// public class pro {
+// public static void main(String[] args) {
+// Scanner sc =new Scanner(System.in);
+// System.out.print("Enter your entry: ");
+// int n=sc.nextInt();
+// for (int i = 1; i <= n; i++) {
+// for (int j = 1; j <= n-i; j++) {
+// System.out.print(" ");
+// }
+// for (int j = 1; j <= (2 * i) - 1; j++) {
+// System.out.print("*");
+// }
+// System.out.println();
+// }
+// for (int i = n - 1; i > 0; i--) {
+// for (int j = 1; j <= n-i; j++) {
+// System.out.print(" ");
+// }
+// for (int j = 1; j <= (2*i)-1; j++) {
+// System.out.print("*");
+// }
+// System.out.println();
+// sc.close();
+// }
+
+// }
+// }
+
+// Q.12. Write a program to print Pascal’s Triangle
+// import java.util.*;
+// public class pro {
+// static void pascaltri(int n) {
+// for (int row = 1; row <= n; row++) {
+// int c = 1;
+// for (int i = 1; i <= row; i++) {
+// System.out.print(c + " ");
+// c = c * (row - i) / i;
+// }
+// System.out.println();
+// }
+// }
+// public static void main(String[] args) {
+// int n = 5;
+// pascaltri(n);
+// }
+// }
+
+// Q.11. Count trailing Zeros in a factorial number.
+// public class pro {
+// public static int countingtrails(int num) {
+// int count = 0;
+
+// while (num >= 5) {
+// num /= 5;
+// count += num;
+// }
+// return count;
+// }
+// public static void main(String[] args) {
+// int num = 120;
+// System.out.println("The trailing zeros in " + num + " is: " +
+// countingtrails(num));
+// }
+// }
+
+// Q.10. Write a program to find the automorphic number in the given number.
+// import java.util.Scanner;
+
+// public class pro {
+// public static void main(String[] args) {
+// Scanner sc = new Scanner(System.in);
+// System.out.println("Enter a number: ");
+// int num = sc.nextInt();
+// boolean isAutomorphic = true;
+// int square = num * num;
+// System.out.println("The square of "+ num + " is: " + square);
+// int temp = num;
+// while (temp > 0) {
+// if (temp % 10 != square % 10 ) {
+// isAutomorphic = false;
+// }
+// temp /= 10;
+// square /= 10;
+// }
+// if (isAutomorphic) {
+// System.out.println("The number is automorphic.");
+// }
+// else {
+// System.out.println("The number is not automorphic.");
+// }
+// sc.close();
+// }
+// }
+
+// Q.9. Write a program to rotate a number clockwise. Input number of rotations
+// from user.
+// import java.util.Scanner;
+
+// public class pro {
+// public static void main(String[] args) {
+// Scanner sc =new Scanner(System.in);
+// System.out.print("Enter number: ");
+// int n = sc.nextInt();
+// System.out.print("Enter number of rotations: ");
+// int a = sc.nextInt();
+// String num = Integer.toString(n);
+// int len = num.length();
+// String rotated = num.substring(len - a) + num.substring(0, len - a);
+// System.out.print(Integer.parseInt(rotated));
+// sc.close();
+// }
+// }
+
+// Q.8. Write a program to print the frequency of digits in a number.
+// import java.util.Scanner;
+
+// public class pro {
+// public static void main(String[] args) {
+// Scanner sc = new Scanner(System.in);
+// System.out.print("Enter number: ");
+// int n = sc.nextInt(),m,c,dig;
+// for (int i = 0; i <= 9; i++) {
+// m = n;
+// c = 0;
+
+// while (m > 0){
+// dig = m % 10;
+// if (dig == i) {
+// c++;
+// }
+// m /= 10;
+// }
+// if(c >= 1)
+// System.out.println(i+"->"+c);
+// }
+// sc.close();
+// }
+// }
+
+// Q.7. Print the binary number of the given number.
+// import java.util.Scanner;
+
+// public class pro {
+// public static void main(String[] args) {
+// Scanner sc = new Scanner(System.in);
+// System.out.println("Type a number: ");
+// int n = sc.nextInt();
+// String binary = "";
+
+// while (n > 0) {
+// binary = (n & 1) + binary;
+// n = n >> 1;
+// }
+// System.out.println("The binary form of " + n + " is: " + binary);
+// sc.close();
+// }
+// }
+
+// Q.6. Find greatest common divisor of two numbers.
+// import java.util.Scanner;
+
+// public class pro {
+// public static void main(String[] args) {
+// Scanner sc = new Scanner(System.in);
+// System.out.println("Enter first number: ");
+// int num1 = sc.nextInt();
+// System.out.println("Enter second number: ");
+// int num2 = sc.nextInt();
+
+// int gcd = 1;
+// for (int i = 1; i <= num1 && i <= num2; i++) {
+// if (num1 % i == 0 && num2 % i == 0) {
+// gcd = i;
+// }
+// }
+// System.out.println("GCD of " + num1 + " and " + num2 + " is: " + gcd);
+// sc.close();
+// }
+// }
+
+// Q.5. Write a program to print the Fibonacci series of n terms.
+// import java.util.Scanner;
+
+// public class pro {
+// public static void main(String[] args) {
+// Scanner sc = new Scanner(System.in);
+// System.out.println("Enter number of terms: ");
+// int nums = sc.nextInt();
+// int fib = 1;
+// int fib_1 = 1;
+
+// System.out.println("Fibbonacci series is: ");
+// for (int i = 0; i <= nums; i++) {
+// System.out.print(fib + " ");
+
+// int res = fib + fib_1;
+// fib = fib_1;
+// fib_1 = res;
+// }
+// sc.close();
+// }
+// }
+
+// Q.4. Write a program to print the factorial number of n.
+// import java.util.Scanner;
+
+// public class pro {
+// public static void main(String[] args) {
+// Scanner sc = new Scanner(System.in);
+// System.out.println("Enter your input: ");
+// int num = sc.nextInt();
+// int fact = 1;
+// for (int i = 1; i <= num; i++) {
+// fact *= i;
+// }
+// System.out.println("Factorial of " + num + " is: " + fact);
+// sc.close();
+// }
+// }
+
+//Q3. Write a program to print the reverse number of n.
+
+// import java.util.Scanner;
+
+// public class pro {
+//     public static void main(String[] args) {
+//         Scanner sc =new Scanner(System.in);
+//     System.out.print("Enter number: ");
+//     int n=sc.nextInt();
+//     int temp=0;
+//     while (n>0){
+//         temp=n % 10+(temp*10);
+//         n/=10;
+//     }
+//     System.out.println("Reverse of number is "+temp); 
+//     sc.close();
+//     }
+// }
+    
+
+// Q.2. Write a program to print the multiplication table of n.
+// import java.util.Scanner;
+
+// public class pro {
+// public static void main(String[] args) {
+// Scanner sc = new Scanner(System.in);
+// System.out.println("Enter you number: ");
+// int num = sc.nextInt();
+// int mult = 1;
+// for (int i = 1; i<= 10; i++) {
+// mult = num * i;
+// System.out.println(num + "*" + i + "=" + mult);
+// }
+// sc.close();
+// }
+// }
+
+// Q.1. Write a program to print the sum of first n numbers.
+// import java.util.Scanner;
+
+// public class pro {
+// public static void main(String[] args) {
+// Scanner sc = new Scanner(System.in);
+// System.out.println("Enter first n didgit to sum: ");
+// int nums = sc.nextInt();
+// int sum = nums * (nums + 1) / 2;
+
+// System.out.println("Sum of first n numbers: " + sum);
+// sc.close();
+// }
+// }
